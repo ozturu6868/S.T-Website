@@ -6,12 +6,12 @@ Shift Theory'nin kurumsal tanıtım sitesinin kaynak kodu.
 
 ## Teknik yapı
 
-| Konu | Seçim |
-|---|---|
-| Site türü | Tek sayfa, statik (sunucu tarafında kod yok) |
-| Site oluşturma aracı | [Astro](https://astro.build/) |
+| Konu                  | Seçim                                                                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Site türü             | Tek sayfa, statik (sunucu tarafında kod yok)                                                                                     |
+| Site oluşturma aracı  | [Astro](https://astro.build/)                                                                                                    |
 | Ziyaretçi istatistiği | [GoatCounter](https://www.goatcounter.com/), kendi sunucumuzda; çerez kullanmaz, IP adresi saklamaz (yayın aşamasında eklenecek) |
-| Dil | Türkçe |
+| Dil                   | Türkçe                                                                                                                           |
 
 ## Çalıştırma
 
@@ -22,10 +22,12 @@ npm ci            # bağımlılıkları kur
 npm run dev       # geliştirme sunucusu: http://localhost:4321
 npm run build     # statik siteyi dist/ klasörüne derle
 npm run preview   # derlenmiş siteyi yerelde aç: http://localhost:4321
+npm run format    # kodu biçimlendir (Prettier)
+npm run lint      # kod denetimi: biçim, ESLint, Stylelint
 npm test          # tüm kontroller
 ```
 
-`npm test` sırasıyla tür denetimi, derleme, HTML doğrulama, kırık bağlantı kontrolü ve Lighthouse (mobil) çalıştırır. Lighthouse için bilgisayarda Chrome ya da Chromium bulunmalıdır; gerekirse yolu `CHROME_PATH` ile verilir.
+`npm test` sırasıyla tür denetimi, kod denetimi, derleme, HTML doğrulama, kırık bağlantı kontrolü, erişilebilirlik testi (axe, WCAG 2.2 AA; mobil ve masaüstü) ve Lighthouse (mobil) çalıştırır. Son ikisi için bilgisayarda Chrome ya da Chromium bulunmalıdır; gerekirse yolu `CHROME_PATH` ile verilir.
 
 **Kalite eşikleri:** Performans ≥ 90 · Erişilebilirlik ≥ 95 · SEO = 100.
 
@@ -39,6 +41,7 @@ src/
 ├── pages/       index.astro, 404.astro
 └── styles/      belirtecler.css (tasarım değişkenleri), genel.css
 public/          dokunulmadan kopyalanan dosyalar (favicon)
+testler/         erişilebilirlik testi
 ```
 
 ## Katkı kuralları
