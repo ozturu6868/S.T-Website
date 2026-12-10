@@ -1,15 +1,14 @@
 ---
-// Shift Theory logosu (G-01). Renk, üst öğenin metin renginden gelir.
+// Shift Theory logosu (G-01). Boyut ve renk kapsayıcıdan gelir (genişlik, color).
 interface Props {
-  class?: string;
   /** Erişilebilir ad; boş bırakılırsa logo süs olarak gizlenir. */
   etiket?: string;
 }
-const { class: sinif, etiket } = Astro.props;
+const { etiket } = Astro.props;
 ---
 
 <svg
-  class={sinif}
+  width="100%"
   viewBox="330 500 1340 1000"
   role={etiket ? 'img' : undefined}
   aria-label={etiket}
