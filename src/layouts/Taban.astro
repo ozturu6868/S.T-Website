@@ -1,0 +1,31 @@
+---
+// Tüm sayfaların ortak iskeleti: <head> ve temel stiller.
+// SEO etiketleri (canonical, Open Graph, JSON-LD) M9'da eklenir.
+import '../styles/belirtecler.css';
+import '../styles/genel.css';
+import plexSans400 from '../assets/fonts/plex-sans-400.woff2?url';
+import plexSans600 from '../assets/fonts/plex-sans-600.woff2?url';
+
+interface Props {
+  baslik: string;
+  aciklama: string;
+}
+const { baslik, aciklama } = Astro.props;
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{baslik}</title>
+    <meta name="description" content={aciklama} />
+    <meta name="theme-color" content="#05060A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={plexSans600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={plexSans400} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

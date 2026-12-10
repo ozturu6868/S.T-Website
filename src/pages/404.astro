@@ -1,0 +1,20 @@
+---
+import Taban from '../layouts/Taban.astro';
+---
+
+<Taban baslik="Sayfa bulunamadı · Shift Theory" aciklama="Aradığınız sayfa bulunamadı.">
+  <main class="kap bulunamadi">
+    <p class="meta">404</p>
+    <h1>Aradığınız sayfa bulunamadı.</h1>
+    <a href="/">Ana sayfaya dönün</a>
+  </main>
+</Taban>
+
+<style>
+  .bulunamadi {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    gap: var(--s5);
+  }
+</style>

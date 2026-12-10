@@ -1,0 +1,29 @@
+---
+// Geçici iskelet sayfası (M8). Bölümler M9'da M4 bölüm haritası sırasıyla eklenir.
+import Taban from '../layouts/Taban.astro';
+import Logo from '../components/Logo.astro';
+---
+
+<Taban
+  baslik="Shift Theory · Bağımsız Genç Teknoloji Takımı"
+  aciklama="Shift Theory, yapay zekâ, uzay ve sistem projeleri geliştiren, Kırıkkale merkezli bağımsız ve gönüllü bir genç takımdır."
+>
+  <main class="kap iskelet">
+    <div class="iskelet__logo"><Logo /></div>
+    <h1>Yapay zekâ, uzay ve sistem projeleri geliştiren bağımsız genç takım.</h1>
+    <p class="meta">Site hazırlanıyor.</p>
+  </main>
+</Taban>
+
+<style>
+  .iskelet {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    gap: var(--s5);
+  }
+  .iskelet__logo {
+    width: 4rem;
+    color: var(--metin);
+  }
+</style>

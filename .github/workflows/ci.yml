@@ -1,0 +1,57 @@
+# Her PR'da ve main'e her gönderimde kalite kontrolleri (KK-23, M7 §5).
+# Önizleme yereldir; bu iş akışı yayın yapmaz.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kontrol:
+    name: Kontroller
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Tür denetimi
+        run: npm run check
+
+      - name: Derle
+        run: npm run build
+
+      - name: HTML doğrulama
+        run: npm run test:html
+
+      - name: Kırık bağlantı kontrolü
+        run: npm run test:links
+
+      - name: Lighthouse (mobil)
+        run: npm run test:lighthouse
+
+      - name: Lighthouse raporlarını sakla
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-raporu
+          path: .lighthouseci/rapor
+          retention-days: 14
+          if-no-files-found: ignore
