@@ -1,19 +1,21 @@
 /* Yazı tipleri: IBM Plex (SIL OFL), Latin + Türkçe alt kümesi, kendi sunucumuzdan. */
 @font-face {
-  font-family: "Plex Sans";
-  src: url("../assets/fonts/plex-sans-400.woff2") format("woff2");
+  font-family: 'Plex Sans';
+  src: url('../assets/fonts/plex-sans-400.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
+
 @font-face {
-  font-family: "Plex Sans";
-  src: url("../assets/fonts/plex-sans-600.woff2") format("woff2");
+  font-family: 'Plex Sans';
+  src: url('../assets/fonts/plex-sans-600.woff2') format('woff2');
   font-weight: 600;
   font-display: swap;
 }
+
 @font-face {
-  font-family: "Plex Mono";
-  src: url("../assets/fonts/plex-mono-400.woff2") format("woff2");
+  font-family: 'Plex Mono';
+  src: url('../assets/fonts/plex-mono-400.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
@@ -28,7 +30,6 @@ html {
   color-scheme: dark;
   scroll-padding-top: calc(var(--baslik-yuk) + 1rem);
   scrollbar-color: var(--cizgi-guclu) var(--uzay);
-  -webkit-text-size-adjust: 100%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -42,7 +43,7 @@ body {
   background: var(--uzay);
   color: var(--metin);
   font: 400 1.0625rem / 1.65 var(--sans);
-  text-rendering: optimizeLegibility;
+  text-rendering: optimizelegibility;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -64,7 +65,7 @@ a:hover {
 
 ::selection {
   background: var(--bayrak);
-  color: #fff;
+  color: var(--beyaz);
 }
 
 :focus-visible {
@@ -109,7 +110,7 @@ p {
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
