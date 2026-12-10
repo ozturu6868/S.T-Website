@@ -1,0 +1,120 @@
+/* Yazı tipleri: IBM Plex (SIL OFL), Latin + Türkçe alt kümesi, kendi sunucumuzdan. */
+@font-face {
+  font-family: "Plex Sans";
+  src: url("../assets/fonts/plex-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Sans";
+  src: url("../assets/fonts/plex-sans-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Mono";
+  src: url("../assets/fonts/plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-padding-top: calc(var(--baslik-yuk) + 1rem);
+  scrollbar-color: var(--cizgi-guclu) var(--uzay);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--uzay);
+  color: var(--metin);
+  font: 400 1.0625rem / 1.65 var(--sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-color: var(--bayrak-acik);
+}
+
+::selection {
+  background: var(--bayrak);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bayrak-acik);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 1.35rem + 4.3vw, 4.4rem);
+}
+
+h2 {
+  font-size: clamp(1.85rem, 1.3rem + 2.2vw, 2.9rem);
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* Yardımcılar */
+.kap {
+  max-width: var(--genislik);
+  margin-inline: auto;
+  padding-inline: var(--kenar);
+}
+
+.gorunmez {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.meta {
+  font: 400 0.8125rem / 1.5 var(--mono);
+  color: var(--metin-3);
+  letter-spacing: 0.01em;
+}

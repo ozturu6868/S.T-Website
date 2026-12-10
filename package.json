@@ -1,0 +1,30 @@
+{
+  "name": "shift-theory-site",
+  "type": "module",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:html": "html-validate \"dist/**/*.html\"",
+    "test:links": "linkinator dist --recurse --skip \"^(?!http://127\\\\.0\\\\.0\\\\.1)\"",
+    "test:lighthouse": "lhci autorun",
+    "test": "npm run check && npm run build && npm run test:html && npm run test:links && npm run test:lighthouse"
+  },
+  "dependencies": {
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@lhci/cli": "^0.17.0",
+    "html-validate": "^11.28.0",
+    "linkinator": "^8.1.0",
+    "typescript": "^6.0.3"
+  }
+}

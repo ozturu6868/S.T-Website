@@ -1,0 +1,41 @@
+/* Tasarım belirteçleri (KK-22). Değerler tasarım sistemiyle birebir aynıdır. */
+:root {
+  /* Renk */
+  --uzay: #05060a;          /* sayfa zemini: derin uzay siyahı */
+  --yuzey: #0c0e15;         /* dönüşümlü bölüm zemini */
+  --cizgi: #1c2030;         /* ince ayırıcılar (süs) */
+  --cizgi-guclu: #2a3042;   /* kenarlıklar, ikincil düğme (süs) */
+  --metin: #eceef2;         /* başlık ve ana metin, 17,4:1 */
+  --metin-2: #a6adbb;       /* gövde metni, 9,0:1 */
+  --metin-3: #8a91a1;       /* mono üst bilgiler, 6,4:1 */
+  --bayrak: #e30a17;        /* ana düğme dolgusu, büyük öğeler; metin rengi değildir */
+  --bayrak-koyu: #c70814;   /* ana düğme, üzerine gelince */
+  --bayrak-acik: #ff5a63;   /* küçük kırmızı metin, odak halkası, 6,65:1 */
+
+  /* Yazı tipi */
+  --sans: "Plex Sans", system-ui, sans-serif;
+  --mono: "Plex Mono", ui-monospace, monospace;
+
+  /* Boşluk ölçeği */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --s9: 6rem;
+
+  /* Düzen */
+  --bolum: clamp(4.5rem, 11vw, 8.5rem);
+  --kenar: clamp(1.25rem, 5vw, 3rem);
+  --genislik: 72rem;
+  --baslik-yuk: 4.25rem;
+
+  /* Hareket */
+  --egri: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Kırılma noktaları (önce mobil, min-width): 40rem · 48rem · 60rem (masaüstü menü) · 64rem.
+   CSS değişkenleri medya sorgusunda kullanılamadığı için değerler doğrudan yazılır. */
