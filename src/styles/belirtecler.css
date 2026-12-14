@@ -16,6 +16,7 @@
   /* Yazı tipi */
   --sans: 'Plex Sans', system-ui, sans-serif;
   --mono: 'Plex Mono', ui-monospace, monospace;
+  --marka: 'Exo 2', var(--sans); /* yalnız marka başlığı (KK-24) */
 
   /* Boşluk ölçeği */
   --s1: 0.25rem;

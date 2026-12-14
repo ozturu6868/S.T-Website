@@ -1,0 +1,250 @@
+---
+// İlk ekran (KK-24): derin uzay siyahı, yıldızlar ve parlak beyaz "SHIFT THEORY" başlığı.
+// Yıldızlar <canvas> üzerinde çizilir; hareket yalnızca prefers-reduced-motion: no-preference iken.
+---
+
+<section class="ilk-ekran" aria-labelledby="ilk-ekran-baslik">
+  <canvas class="ilk-ekran__yildizlar" aria-hidden="true"></canvas>
+  <div class="ilk-ekran__golge" aria-hidden="true"></div>
+  <h1 id="ilk-ekran-baslik" class="ilk-ekran__baslik" lang="en">
+    Shift Theory
+  </h1>
+  <script is:inline>
+    // Giriş animasyonu Exo 2 yüklenince başlar; en geç 3 sn sonra yine başlar. JS yoksa hemen oynar.
+    (() => {
+      const b = document.getElementById('ilk-ekran-baslik');
+      b.dataset.bekle = '';
+      const basla = () => delete b.dataset.bekle;
+      Promise.race([
+        document.fonts.load("200 1em 'Exo 2'"),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]).then(basla, basla);
+    })();
+  </script>
+</section>
+
+<style>
+  .ilk-ekran {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--uzay);
+  }
+
+  .ilk-ekran__yildizlar,
+  .ilk-ekran__golge {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .ilk-ekran__yildizlar {
+    z-index: -2;
+  }
+
+  /* Kenarları karartan gölge: başlığı öne çıkarır */
+  .ilk-ekran__golge {
+    z-index: -1;
+    background: radial-gradient(
+      ellipse 75% 70% at 50% 50%,
+      transparent 45%,
+      color-mix(in oklab, var(--uzay) 85%, transparent) 100%
+    );
+  }
+
+  .ilk-ekran__baslik {
+    /* sol dolgu, harf aralığının sağda bıraktığı boşluğu dengeler (her satırda) */
+    padding-inline: calc(var(--kenar) + 0.16em) var(--kenar);
+    color: var(--beyaz);
+    font-family: var(--marka);
+    font-weight: 200;
+    font-size: clamp(3.9rem, 1.2rem + 12.3vw, 12.75rem); /* KK-24 değerinin 1,5 katı */
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-align: center;
+    text-transform: uppercase;
+    translate: 0 -0.05em; /* satır kutusunun alttaki boşluğunu dengeler: harfler dikeyde tam ortada */
+    text-shadow:
+      0 0 0.18em color-mix(in oklab, var(--beyaz) 55%, transparent),
+      0 0 0.6em color-mix(in oklab, var(--beyaz) 22%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Giriş: yalnız saydamlık, bulanıklık ve ölçek; yerleşimi (satır kırılmasını) değiştiren özellik yok */
+    .ilk-ekran__baslik {
+      animation: baslik-belirme 2.2s var(--egri) 0.15s both;
+    }
+
+    .ilk-ekran__baslik[data-bekle] {
+      animation-play-state: paused;
+    }
+
+    .ilk-ekran__yildizlar {
+      animation: yildiz-belirme 2.4s ease-out both;
+    }
+
+    @keyframes baslik-belirme {
+      from {
+        opacity: 0.01; /* tam 0 değil: Chrome 0 saydamlıkla başlayan öğeyi ilk boyamaya (FCP/LCP) saymaz */
+        filter: blur(12px);
+        scale: 1.06;
+      }
+    }
+
+    @keyframes yildiz-belirme {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+</style>
+
+<script>
+  const tuval = document.querySelector<HTMLCanvasElement>('.ilk-ekran__yildizlar');
+  const ctx = tuval?.getContext('2d');
+
+  if (tuval && ctx) {
+    const hareket = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const renk = getComputedStyle(document.documentElement).getPropertyValue('--beyaz').trim();
+
+    interface Yildiz {
+      x: number;
+      y: number;
+      z: number; // derinlik: 0 uzak, 1 yakın
+      r: number;
+      faz: number;
+      hiz: number;
+    }
+    interface Kayan {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      omur: number;
+    }
+
+    let yildizlar: Yildiz[] = [];
+    let kayan: Kayan | null = null;
+    let gen = 0;
+    let yuk = 0;
+    let fareX = 0;
+    let fareY = 0;
+    let hedefX = 0;
+    let hedefY = 0;
+    let sonKayan = 0;
+    let kare = 0;
+
+    const kur = () => {
+      const oran = Math.min(window.devicePixelRatio || 1, 2);
+      gen = tuval.clientWidth;
+      yuk = tuval.clientHeight;
+      tuval.width = Math.round(gen * oran);
+      tuval.height = Math.round(yuk * oran);
+      ctx.setTransform(oran, 0, 0, oran, 0, 0);
+      const sayi = Math.min(Math.round((gen * yuk) / 1800), 900);
+      yildizlar = Array.from({ length: sayi }, () => {
+        const z = Math.random() ** 2.2;
+        return {
+          x: Math.random() * gen,
+          y: Math.random() * yuk,
+          z,
+          r: 0.3 + z * 1.5 + (Math.random() < 0.02 ? 1.2 : 0),
+          faz: Math.random() * Math.PI * 2,
+          hiz: 0.4 + Math.random() * 1.6,
+        };
+      });
+    };
+
+    const ciz = (t: number) => {
+      ctx.clearRect(0, 0, gen, yuk);
+      ctx.fillStyle = renk;
+      fareX += (hedefX - fareX) * 0.04;
+      fareY += (hedefY - fareY) * 0.04;
+      const kayma = t * 0.004;
+
+      for (const y of yildizlar) {
+        const px = (((y.x - kayma * (0.2 + y.z) - fareX * y.z * 18) % gen) + gen) % gen;
+        const py = y.y - fareY * y.z * 18;
+        const parilti = 0.55 + 0.45 * Math.sin(t * 0.001 * y.hiz + y.faz);
+        ctx.globalAlpha = (0.25 + y.z * 0.75) * parilti;
+        ctx.beginPath();
+        ctx.arc(px, py, y.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (y.r > 1.4) {
+          // parlak yıldızlarda hafif hale
+          ctx.globalAlpha *= 0.12;
+          ctx.beginPath();
+          ctx.arc(px, py, y.r * 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (kayan) {
+        kayan.x += kayan.vx;
+        kayan.y += kayan.vy;
+        kayan.omur -= 1;
+        const iz = ctx.createLinearGradient(
+          kayan.x,
+          kayan.y,
+          kayan.x - kayan.vx * 22,
+          kayan.y - kayan.vy * 22,
+        );
+        iz.addColorStop(0, renk);
+        iz.addColorStop(1, 'transparent');
+        ctx.globalAlpha = Math.min(1, kayan.omur / 30);
+        ctx.strokeStyle = iz;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(kayan.x, kayan.y);
+        ctx.lineTo(kayan.x - kayan.vx * 22, kayan.y - kayan.vy * 22);
+        ctx.stroke();
+        if (kayan.omur <= 0) kayan = null;
+      } else if (hareket.matches && t - sonKayan > 7000 + Math.random() * 6000) {
+        sonKayan = t;
+        const aci = Math.PI * (0.15 + Math.random() * 0.15);
+        kayan = {
+          x: Math.random() * gen * 0.7,
+          y: Math.random() * yuk * 0.4,
+          vx: Math.cos(aci) * 9,
+          vy: Math.sin(aci) * 9,
+          omur: 70,
+        };
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const dongu = (t: number) => {
+      ciz(t);
+      kare = requestAnimationFrame(dongu);
+    };
+
+    const baslat = () => {
+      cancelAnimationFrame(kare);
+      if (hareket.matches && !document.hidden) kare = requestAnimationFrame(dongu);
+      else ciz(0);
+    };
+
+    kur();
+    baslat();
+
+    new ResizeObserver(() => {
+      kur();
+      if (!hareket.matches) ciz(0);
+    }).observe(tuval);
+    hareket.addEventListener('change', baslat);
+    document.addEventListener('visibilitychange', baslat);
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        hedefX = e.clientX / gen - 0.5;
+        hedefY = e.clientY / yuk - 0.5;
+      },
+      { passive: true },
+    );
+  }
+</script>

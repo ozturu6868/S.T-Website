@@ -5,6 +5,7 @@ import '../styles/belirtecler.css';
 import '../styles/genel.css';
 import plexSans400 from '../assets/fonts/plex-sans-400.woff2?url';
 import plexSans600 from '../assets/fonts/plex-sans-600.woff2?url';
+import exo2200 from '../assets/fonts/exo2-200.woff2?url';
 
 interface Props {
   baslik: string;
@@ -22,6 +23,7 @@ const { baslik, aciklama } = Astro.props;
     <meta name="description" content={aciklama} />
     <meta name="theme-color" content="#05060A" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={exo2200} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={plexSans600} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={plexSans400} as="font" type="font/woff2" crossorigin />
   </head>

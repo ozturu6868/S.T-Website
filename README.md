@@ -55,4 +55,4 @@ testler/         erişilebilirlik testi
 
 - **Kaynak kodu:** [MIT](LICENSE)
 - **Metinler, logo ve görseller:** Tüm hakları saklıdır. Ayrıntı: [NOTICE.md](NOTICE.md)
-- **Yazı tipleri:** IBM Plex, [SIL Open Font License](src/assets/fonts/OFL-lisans.txt)
+- **Yazı tipleri:** IBM Plex ve Exo 2, SIL Open Font License ([Plex](src/assets/fonts/OFL-lisans-plex.txt), [Exo 2](src/assets/fonts/OFL-lisans-exo2.txt))

@@ -1,4 +1,5 @@
-/* Yazı tipleri: IBM Plex (SIL OFL), Latin + Türkçe alt kümesi, kendi sunucumuzdan. */
+/* Yazı tipleri (SIL OFL), kendi sunucumuzdan: IBM Plex (Latin + Türkçe alt kümesi)
+   ve Exo 2 ExtraLight (yalnız marka başlığı, Latin alt kümesi; KK-24). */
 @font-face {
   font-family: 'Plex Sans';
   src: url('../assets/fonts/plex-sans-400.woff2') format('woff2');
@@ -11,6 +12,13 @@
   src: url('../assets/fonts/plex-sans-600.woff2') format('woff2');
   font-weight: 600;
   font-display: swap;
+}
+
+@font-face {
+  font-family: 'Exo 2';
+  src: url('../assets/fonts/exo2-200.woff2') format('woff2');
+  font-weight: 200;
+  font-display: block; /* başlık yedek yazı tipiyle görünüp sonra değişmesin (yerleşim kayması yok) */
 }
 
 @font-face {
