@@ -6,10 +6,12 @@ export const LINKEDIN = 'https://www.linkedin.com/in/muzafferumutozturk/';
 export const epostaBaglantisi = (konu: string) =>
   `mailto:${EPOSTA}?subject=${encodeURIComponent(`[ST Web] ${konu}`)}`;
 
-export const MENU = [
-  { ad: 'Hakkımızda', hedef: '#hakkimizda' },
-  { ad: 'Çalışmalar', hedef: '#calismalar' },
-  { ad: 'Yaklaşımımız', hedef: '#yaklasim' },
-  { ad: 'Bizimle Çalışın', hedef: '#birlikte' },
-  { ad: 'SSS', hedef: '#sss' },
-] as const;
+/** Menü. `hazir`: bölüm sayfaya eklendi mi? Eklenmemiş bölüm menüde gösterilmez (ölü bağlantı olmasın; M9). */
+const TUM_MENU = [
+  { ad: 'Hakkımızda', hedef: '#hakkimizda', hazir: false },
+  { ad: 'Çalışmalar', hedef: '#calismalar', hazir: false },
+  { ad: 'Yaklaşımımız', hedef: '#yaklasim', hazir: false },
+  { ad: 'Bizimle Çalışın', hedef: '#birlikte', hazir: false },
+  { ad: 'SSS', hedef: '#sss', hazir: false },
+];
+export const MENU = TUM_MENU.filter((m) => m.hazir);
