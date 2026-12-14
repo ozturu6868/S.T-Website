@@ -1,0 +1,51 @@
+---
+// Metin bağlantısı (M6 §5): kalın, ok simgeli; bölüm sonlarındaki sayfa içi çağrılar için.
+interface Props {
+  href: string;
+}
+const { href } = Astro.props;
+---
+
+<a class="ok-baglanti" href={href}>
+  <slot />
+  <svg viewBox="0 0 16 16" aria-hidden="true">
+    <path
+      d="M2 8h11M9 4l4 4-4 4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    ></path>
+  </svg>
+</a>
+
+<style>
+  .ok-baglanti {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 2.75rem;
+    font-weight: 600;
+    color: var(--metin);
+    text-decoration: none;
+  }
+
+  .ok-baglanti:hover {
+    color: var(--beyaz);
+    text-decoration: underline;
+    text-decoration-color: var(--bayrak-acik);
+  }
+
+  .ok-baglanti svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.3s var(--egri);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ok-baglanti:hover svg {
+      transform: translateX(3px);
+    }
+  }
+</style>

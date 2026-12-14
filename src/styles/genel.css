@@ -106,6 +106,22 @@ p {
   text-wrap: pretty;
 }
 
+/* Atlama bağlantısı: yalnız klavye odağında görünür */
+.atla {
+  position: absolute;
+  top: -4rem;
+  left: var(--s4);
+  z-index: 50;
+  padding: var(--s2) var(--s4);
+  background: var(--metin);
+  color: var(--uzay);
+  font-weight: 600;
+}
+
+.atla:focus {
+  top: var(--s3);
+}
+
 /* Yardımcılar */
 .kap {
   max-width: var(--genislik);

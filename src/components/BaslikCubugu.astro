@@ -1,0 +1,273 @@
+---
+// Başlık çubuğu (M6 §5, KK-25 madde 2): sayfanın en tepesinde gizli, kaydırınca belirir,
+// tepeye dönünce kaybolur. Klavye odağı gelirse gizliyken de görünür olur.
+import Logo from './Logo.astro';
+import Dugme from './Dugme.astro';
+import { MENU } from '../data/site';
+---
+
+<header class="ust" data-gizli>
+  <div class="kap ust__ic">
+    <a class="ust__marka" href="#" aria-label="Shift Theory, sayfanın başına dön">
+      <span class="ust__logo">
+        <Logo />
+      </span>
+      <span>Shift Theory</span>
+    </a>
+
+    <nav class="ust__menu" aria-label="Ana menü">
+      <ul>
+        {MENU.map((m) => (
+          <li>
+            <a class="ust__bag" href={m.hedef}>
+              {m.ad}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <Dugme href="#iletisim" boyut="kucuk">
+      İletişim
+    </Dugme>
+
+    <details class="ust__mobil">
+      <summary aria-label="Menü">
+        <svg viewBox="0 0 18 18" aria-hidden="true">
+          <path
+            d="M2 5h14M2 9h14M2 13h14"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+      </summary>
+      <nav aria-label="Mobil menü">
+        <ul>
+          {MENU.map((m) => (
+            <li>
+              <a class="ust__mobil-bag" href={m.hedef}>
+                {m.ad}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+<script is:inline>
+  // İlk boyamadan önce: sayfa en tepede değilse (ör. yenileme, #bağlantı) çubuk hemen görünür.
+  if (window.scrollY > 16) document.querySelector('.ust').removeAttribute('data-gizli');
+</script>
+
+<style>
+  .ust {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    height: var(--baslik-yuk);
+    background: color-mix(in oklab, var(--uzay) 86%, transparent);
+    backdrop-filter: blur(12px) saturate(1.2);
+    border-bottom: 1px solid var(--cizgi);
+  }
+
+  /* Gizli: yukarı kayık ve saydam; odak gelirse görünür (:focus-within) */
+  .ust[data-gizli]:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ust {
+      transition:
+        opacity 0.45s var(--egri),
+        transform 0.45s var(--egri);
+    }
+  }
+
+  .ust__ic {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+  }
+
+  .ust__marka {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    margin-right: auto;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .ust__logo {
+    width: 2.25rem;
+    color: var(--metin);
+  }
+
+  .ust ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ust__menu {
+    display: none;
+  }
+
+  .ust__menu ul {
+    display: flex;
+    gap: var(--s5);
+  }
+
+  .ust__bag {
+    display: block;
+    padding-block: 0.6rem;
+    color: var(--metin-2);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .ust__bag:hover,
+  .ust__bag[aria-current] {
+    color: var(--metin);
+  }
+
+  .ust__bag[aria-current],
+  .ust__mobil-bag[aria-current] {
+    text-decoration: underline;
+    text-decoration-color: var(--bayrak);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5em;
+  }
+
+  .ust__mobil {
+    position: relative;
+  }
+
+  .ust__mobil summary {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--cizgi-guclu);
+    border-radius: 999px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .ust__mobil summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ust__mobil[open] summary {
+    border-color: var(--metin-3);
+  }
+
+  .ust__mobil summary svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .ust__mobil ul {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    min-width: 14rem;
+    padding: var(--s2);
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi-guclu);
+    border-radius: 0.75rem;
+  }
+
+  .ust__mobil-bag {
+    display: block;
+    padding: var(--s3) var(--s4);
+    border-radius: 0.5rem;
+    text-decoration: none;
+  }
+
+  .ust__mobil-bag:hover {
+    background: var(--cizgi);
+  }
+
+  @media (width >= 60rem) {
+    .ust__menu {
+      display: block;
+    }
+
+    .ust__mobil {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const ust = document.querySelector<HTMLElement>('.ust');
+  const mobil = document.querySelector<HTMLDetailsElement>('.ust__mobil');
+
+  if (ust) {
+    // Görünürlük: en tepede gizli, kaydırınca görünür
+    let bekliyor = false;
+    const guncelle = () => {
+      ust.toggleAttribute('data-gizli', window.scrollY <= 16);
+      if (window.scrollY <= 16 && mobil) mobil.open = false;
+      bekliyor = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!bekliyor) {
+          bekliyor = true;
+          requestAnimationFrame(guncelle);
+        }
+      },
+      { passive: true },
+    );
+    guncelle();
+
+    // Ekrandaki bölümün menü bağlantısını işaretle
+    const baglantilar = [...ust.querySelectorAll<HTMLAnchorElement>('nav a')];
+    const gozlemci = new IntersectionObserver(
+      (girdiler) => {
+        for (const g of girdiler) {
+          if (!g.isIntersecting) continue;
+          for (const a of baglantilar) {
+            if (a.hash === `#${g.target.id}`) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          }
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    new Set(baglantilar.map((a) => a.hash)).forEach((h) => {
+      const hedef = document.getElementById(h.slice(1));
+      if (hedef) gozlemci.observe(hedef);
+    });
+  }
+
+  // Mobil menü: bağlantı seçilince, dışarıya dokununca ya da Esc ile kapanır
+  if (mobil) {
+    const ozet = mobil.querySelector('summary')!;
+    mobil.addEventListener('toggle', () =>
+      ozet.setAttribute('aria-label', mobil.open ? 'Menüyü kapat' : 'Menü'),
+    );
+    mobil.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) mobil.open = false;
+    });
+    document.addEventListener('click', (e) => {
+      if (mobil.open && !mobil.contains(e.target as Node)) mobil.open = false;
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobil.open) {
+        mobil.open = false;
+        ozet.focus();
+      }
+    });
+  }
+</script>

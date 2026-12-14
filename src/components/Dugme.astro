@@ -1,0 +1,97 @@
+---
+// Düğme (M6 §5): ana (kırmızı dolgu) ya da ikincil (ince kenarlık). Dış bağlantıda ↗ simgesi
+// ve ekran okuyucu için "yeni sekmede açılır" bilgisi eklenir.
+interface Props {
+  href: string;
+  tur?: 'ana' | 'ikincil';
+  boyut?: 'normal' | 'kucuk';
+  dis?: boolean;
+  /** Dış bağlantıda ekran okuyucunun okuyacağı ad; verilmezse görünen metin kullanılır. */
+  etiket?: string;
+  class?: string;
+}
+const { href, tur = 'ana', boyut = 'normal', dis = false, etiket, class: ekSinif } = Astro.props;
+const metin = (await Astro.slots.render('default')).trim();
+const ariaEtiket = dis ? `${etiket ?? metin} (yeni sekmede açılır)` : etiket;
+---
+
+<a
+  class:list={['dugme', `dugme--${tur}`, { 'dugme--kucuk': boyut === 'kucuk' }, ekSinif]}
+  href={href}
+  aria-label={ariaEtiket}
+  {...(dis ? { target: '_blank', rel: 'noopener' } : {})}
+>
+  <Fragment set:html={metin} />
+  {dis && (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        d="M6 3H3v10h10v-3M9 2h5v5M14 2 7 9"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+  )}
+</a>
+
+<style>
+  .dugme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s2);
+    min-height: 3rem;
+    padding: 0 var(--s5);
+    border-radius: 999px;
+    font: 600 1rem/1 var(--sans);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s var(--egri),
+      border-color 0.25s var(--egri),
+      transform 0.25s var(--egri);
+  }
+
+  .dugme--kucuk {
+    min-height: 2.5rem;
+    padding: 0 var(--s4);
+    font-size: 0.9375rem;
+  }
+
+  .dugme--ana {
+    background: var(--bayrak);
+    color: var(--beyaz);
+    border: 1px solid var(--bayrak);
+  }
+
+  .dugme--ana:hover {
+    background: var(--bayrak-koyu);
+    border-color: var(--bayrak-koyu);
+  }
+
+  .dugme--ikincil {
+    color: var(--metin);
+    border: 1px solid var(--cizgi-guclu);
+  }
+
+  .dugme--ikincil:hover {
+    border-color: var(--metin-3);
+  }
+
+  .dugme svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dugme--ana:hover {
+      transform: translateY(-1px);
+    }
+
+    .dugme--ana:active {
+      transform: translateY(0);
+    }
+  }
+</style>

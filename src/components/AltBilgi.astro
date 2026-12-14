@@ -1,0 +1,73 @@
+---
+// Alt bilgi (M5 §7, M6 §5): logo, konum, gizlilik notu, telif satırı (yıl derlemede güncellenir).
+import Logo from './Logo.astro';
+const yil = new Date().getFullYear();
+---
+
+<footer class="alt-bilgi">
+  <div class="kap alt-bilgi__ic">
+    <p class="alt-bilgi__marka">
+      <span class="alt-bilgi__logo">
+        <Logo />
+      </span>
+      <span>Shift Theory</span>
+      <span class="meta">Kırıkkale, Türkiye</span>
+    </p>
+    <p class="alt-bilgi__gizlilik">
+      <b>Gizlilik:</b> Bu site çerez kullanmaz. Ziyaret istatistikleri, kendi sunucumuzda çalışan
+      GoatCounter ile çerezsiz ve IP adresi saklanmadan tutulur. Sunucu kayıtları güvenlik amacıyla
+      14 gün saklanır; IP adreslerinin son kısmı silinir. E-postayla paylaştığınız bilgiler yalnızca
+      yazışma için kullanılır ve üçüncü kişilerle paylaşılmaz.
+    </p>
+    <p class="alt-bilgi__telif">
+      © 2024–{yil} Shift Theory. Metinler, logo ve görseller: tüm hakları saklıdır.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .alt-bilgi {
+    padding-block: var(--s8) var(--s6);
+    border-top: 1px solid var(--cizgi);
+    color: var(--metin-2);
+    font-size: 0.9375rem;
+  }
+
+  .alt-bilgi__ic {
+    display: grid;
+    gap: var(--s6);
+  }
+
+  .alt-bilgi__marka {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s3);
+    color: var(--metin);
+    font-weight: 600;
+  }
+
+  .alt-bilgi__logo {
+    width: 1.75rem;
+  }
+
+  .alt-bilgi__marka .meta {
+    margin-left: var(--s2);
+  }
+
+  .alt-bilgi__gizlilik {
+    max-width: 56ch;
+    font-size: 1rem;
+  }
+
+  .alt-bilgi__gizlilik b {
+    color: var(--metin);
+  }
+
+  .alt-bilgi__telif {
+    padding-top: var(--s5);
+    border-top: 1px solid var(--cizgi);
+    color: var(--metin-3);
+    font: 400 0.8125rem/1.6 var(--mono);
+  }
+</style>
