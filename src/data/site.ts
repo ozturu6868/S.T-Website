@@ -8,10 +8,13 @@ export const epostaBaglantisi = (konu: string) =>
 
 /** Menü. `hazir`: bölüm sayfaya eklendi mi? Eklenmemiş bölüm menüde gösterilmez (ölü bağlantı olmasın; M9). */
 const TUM_MENU = [
-  { ad: 'Hakkımızda', hedef: '#hakkimizda', hazir: false },
+  { ad: 'Hakkımızda', hedef: '#hakkimizda', hazir: true },
   { ad: 'Çalışmalar', hedef: '#calismalar', hazir: false },
   { ad: 'Yaklaşımımız', hedef: '#yaklasim', hazir: false },
   { ad: 'Bizimle Çalışın', hedef: '#birlikte', hazir: false },
   { ad: 'SSS', hedef: '#sss', hazir: false },
 ];
 export const MENU = TUM_MENU.filter((m) => m.hazir);
+
+/** Bölüm sonu çağrıları için: hedef bölüm sayfada var mı? */
+export const bolumHazir = (hedef: string) => TUM_MENU.some((m) => m.hedef === hedef && m.hazir);
