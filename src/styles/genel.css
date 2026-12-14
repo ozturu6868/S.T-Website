@@ -122,6 +122,16 @@ p {
   top: var(--s3);
 }
 
+/* Bölüm iskeleti: üstte ince çizgi, dikey boşluk */
+.bolum {
+  padding-block: var(--bolum);
+  border-top: 1px solid var(--cizgi);
+}
+
+.bolum-son {
+  margin-top: var(--s8);
+}
+
 /* Yardımcılar */
 .kap {
   max-width: var(--genislik);
