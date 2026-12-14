@@ -1,20 +1,13 @@
 ---
 // Başlık çubuğu (M6 §5, KK-25 madde 2): sayfanın en tepesinde gizli, kaydırınca belirir,
 // tepeye dönünce kaybolur. Klavye odağı gelirse gizliyken de görünür olur.
-import Logo from './Logo.astro';
+// Logo ve ad yok; bağlantılar ve İletişim düğmesi ortada (Kaptan, 2026-12-14).
 import Dugme from './Dugme.astro';
 import { MENU } from '../data/site';
 ---
 
 <header class="ust" data-gizli>
   <div class="kap ust__ic">
-    <a class="ust__marka" href="#" aria-label="Shift Theory, sayfanın başına dön">
-      <span class="ust__logo">
-        <Logo />
-      </span>
-      <span>Shift Theory</span>
-    </a>
-
     <nav class="ust__menu" aria-label="Ana menü">
       <ul>
         {MENU.map((m) => (
@@ -91,22 +84,8 @@ import { MENU } from '../data/site';
     height: 100%;
     display: flex;
     align-items: center;
-    gap: var(--s4);
-  }
-
-  .ust__marka {
-    display: flex;
-    align-items: center;
-    gap: var(--s3);
-    margin-right: auto;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    text-decoration: none;
-  }
-
-  .ust__logo {
-    width: 2.25rem;
-    color: var(--metin);
+    justify-content: center;
+    gap: clamp(1.75rem, 3vw, 3rem);
   }
 
   .ust ul {
@@ -121,7 +100,7 @@ import { MENU } from '../data/site';
 
   .ust__menu ul {
     display: flex;
-    gap: var(--s5);
+    gap: clamp(1.75rem, 3vw, 3rem);
   }
 
   .ust__bag {
@@ -146,8 +125,9 @@ import { MENU } from '../data/site';
     text-underline-offset: 0.5em;
   }
 
+  /* Açılır liste çubuğa göre konumlanır: sayfanın ortasında durur */
   .ust__mobil {
-    position: relative;
+    position: static;
   }
 
   .ust__mobil summary {
@@ -177,7 +157,8 @@ import { MENU } from '../data/site';
   .ust__mobil ul {
     position: absolute;
     top: calc(100% + 0.75rem);
-    right: 0;
+    left: 50%;
+    translate: -50% 0;
     min-width: 14rem;
     padding: var(--s2);
     background: var(--yuzey);
